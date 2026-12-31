@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Cosmic Bsd
+Comment=Remember G-d is with you even on COSMIC
+Type=Application
+Icon=io.github.avrahamappel.cosmic-bsd
+Exec=cosmic-bsd %F
+Terminal=false
+StartupNotify=true
+Categories=COSMIC
+Keywords=COSMIC
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
+MimeType=
