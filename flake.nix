@@ -14,10 +14,26 @@
 
         pkgs = import nixpkgs { inherit system; };
       });
+
+      cargoToml = fromTOML (lib.readFile ./Cargo.toml);
     in
 
     {
-      packages = perSystem ({ ... }: { });
+      packages = perSystem ({ pkgs, ... }: {
+        default = pkgs.rustPlatform.buildRustPackage {
+          pname = cargoToml.package.name;
+          version = cargoToml.package.version;
+
+          src = lib.cleanSource ./.;
+
+          cargoDeps = pkgs.rustPlatform.importCargoLock {
+            lockFile = ./Cargo.lock;
+            allowBuiltinFetchGit = true;
+          };
+
+          nativeBuildInputs = [ pkgs.libcosmicAppHook ];
+        };
+      });
 
       devShells = perSystem ({ pkgs, ... }: {
         default = pkgs.mkShell {
