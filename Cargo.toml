@@ -1,10 +1,10 @@
 [package]
-name = "cosmic-bsd"
+name = "cosmic-ext-applet-bsd"
 version = "0.1.0"
 edition = "2024"
 license = "MPL-2.0"
 description = "Remember G-d is with you even on COSMIC"
-repository = "https://guthub.com/avrahamappel/cosmic-bsd"
+repository = "https://github.com/avrahamappel/cosmic-ext-applet-bsd"
 
 [build-dependencies]
 xdgen = "0.1"

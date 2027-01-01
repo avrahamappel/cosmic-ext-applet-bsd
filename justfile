@@ -1,5 +1,5 @@
-name := 'cosmic-bsd'
-appid := 'io.github.avrahamappel.cosmic-bsd'
+name := 'cosmic-ext-applet-bsd'
+appid := 'io.github.avrahamappel.cosmic-ext-applet-bsd'
 
 rootdir := ''
 prefix := '/usr'

@@ -27,7 +27,7 @@ impl cosmic::Application for AppModel {
     type Message = Message;
 
     /// Unique identifier in RDNN (reverse domain name notation) format.
-    const APP_ID: &'static str = "io.github.avrahamappel.cosmic-bsd";
+    const APP_ID: &'static str = "io.github.avrahamappel.cosmic-ext-applet-bsd";
 
     fn core(&self) -> &cosmic::Core {
         &self.core

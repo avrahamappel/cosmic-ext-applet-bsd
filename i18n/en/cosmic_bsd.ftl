@@ -1,4 +1,4 @@
-app-title = Cosmic Bsd
+app-title = Cosmic BS"D
 app-comment = Remember G-d is with you even on COSMIC
 app-keywords =
 about = About
