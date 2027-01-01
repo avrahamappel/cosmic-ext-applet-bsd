@@ -6,9 +6,6 @@ license = "MPL-2.0"
 description = "Remember G-d is with you even on COSMIC"
 repository = "https://github.com/avrahamappel/cosmic-ext-applet-bsd"
 
-[build-dependencies]
-xdgen = "0.1"
-
 [dependencies]
 i18n-embed-fl = "0.10"
 rust-embed = "8.11"

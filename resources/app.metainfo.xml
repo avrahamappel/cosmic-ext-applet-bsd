@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.avrahamappel.cosmic-bsd</id>
+  <id>io.github.avrahamappel.cosmic-ext-applet-bsd</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MPL-2.0</project_license>
   <name>Cosmic BS"D</name>
   <summary>Remember G-d is with you even on COSMIC</summary>
   <icon type="remote" width="64" height="64" scale="1">
-    https://guthub.com/avrahamappel/cosmic-bsd/raw/main/resources/icons/hicolor/scalable/apps/icon.svg
+    https://github.com/avrahamappel/cosmic-ext-applet-bsd/raw/main/resources/icons/hicolor/scalable/apps/icon.svg
   </icon>
-  <url type="vcs-browser">https://guthub.com/avrahamappel/cosmic-bsd</url>
-  <launchable type="desktop-id">io.github.avrahamappel.cosmic-bsd.desktop</launchable>
+  <url type="vcs-browser">https://github.com/avrahamappel/cosmic-ext-applet-bsd</url>
+  <launchable type="desktop-id">io.github.avrahamappel.cosmic-ext-applet-bsd.desktop</launchable>
   <provides>
     <id>com.system76.CosmicApplet</id>
     <binaries>
-      <binary>cosmic-bsd</binary>
+      <binary>cosmic-ext-applet-bsd</binary>
     </binaries>
   </provides>
   <requires>
