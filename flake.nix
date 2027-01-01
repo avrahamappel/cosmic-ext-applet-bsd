@@ -20,19 +20,45 @@
 
     {
       packages = perSystem ({ pkgs, ... }: {
-        default = pkgs.rustPlatform.buildRustPackage {
-          pname = cargoToml.package.name;
-          version = cargoToml.package.version;
+        default = pkgs.callPackage
+          (
+            { stdenv
+            , lib
+            , rustPlatform
+            , libcosmicAppHook
+            , just
+            }:
 
-          src = lib.cleanSource ./.;
+            rustPlatform.buildRustPackage {
+              pname = cargoToml.package.name;
+              version = cargoToml.package.version;
 
-          cargoDeps = pkgs.rustPlatform.importCargoLock {
-            lockFile = ./Cargo.lock;
-            allowBuiltinFetchGit = true;
-          };
+              src = lib.cleanSource ./.;
 
-          nativeBuildInputs = [ pkgs.libcosmicAppHook ];
-        };
+              cargoDeps = rustPlatform.importCargoLock {
+                lockFile = ./Cargo.lock;
+                allowBuiltinFetchGit = true;
+              };
+
+              nativeBuildInputs = [
+                libcosmicAppHook
+                just
+              ];
+
+              dontUseJustBuild = true;
+              dontUseJustCheck = true;
+
+              justFlags = [
+                "--set"
+                "prefix"
+                (placeholder "out")
+                "--set"
+                "cargo-target-dir"
+                "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
+              ];
+            }
+          )
+          { };
       });
 
       devShells = perSystem ({ pkgs, ... }: {
@@ -41,6 +67,7 @@
             bacon
             cargo
             clippy
+            just
             libcosmicAppHook
             rustc
             rustfmt
