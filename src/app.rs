@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use cosmic::prelude::*;
+use cosmic::iced::alignment::Vertical;
 
 /// The application model stores app-specific state used to describe its interface and
 /// drive its logic.
@@ -54,6 +55,7 @@ impl cosmic::Application for AppModel {
         self.core
             .applet
             .text("בס״ד")
+            .align_y(Vertical::Center)
             .into()
     }
 }
