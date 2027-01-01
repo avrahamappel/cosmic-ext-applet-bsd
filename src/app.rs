@@ -10,11 +10,6 @@ pub struct AppModel {
     core: cosmic::Core,
 }
 
-/// Messages emitted by the application and its widgets.
-#[derive(Debug, Clone)]
-pub enum Message {
-}
-
 /// Create a COSMIC application from the app model
 impl cosmic::Application for AppModel {
     /// The async executor that will be used to run your application's commands.
@@ -24,7 +19,7 @@ impl cosmic::Application for AppModel {
     type Flags = ();
 
     /// Messages which the application and its widgets will emit.
-    type Message = Message;
+    type Message = ();
 
     /// Unique identifier in RDNN (reverse domain name notation) format.
     const APP_ID: &'static str = "io.github.avrahamappel.cosmic-ext-applet-bsd";
@@ -60,9 +55,5 @@ impl cosmic::Application for AppModel {
             .applet
             .text("בס״ד")
             .into()
-    }
-
-    fn style(&self) -> Option<cosmic::iced::theme::Style> {
-        Some(cosmic::applet::style())
     }
 }
